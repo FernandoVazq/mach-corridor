@@ -1,0 +1,7 @@
+2026-11-04 00:00:00+00:00 ifs f06 failed: IFS 2026110318 +6h not found (503 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261103/18z/ifs/0p25/scda/20261103180000-6h-scda-fc.index)
+2026-11-04 00Z: 12 launches, 82s
+2026-11-09 00:00:00+00:00 ifs ana failed: IFS 2026110900 +0h not found (404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261109/00z/ifs/0p25/scda/20261109000000-0h-scda-fc.index)
+2026-11-09 00Z: 12 launches, 51s
+2026-11-14 00:00:00+00:00 ifs ana failed: IFS 2026111400 +0h not found (404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261114/00z/ifs/0p25/scda/20261114000000-0h-scda-fc.index)
+2026-11-14 00:00:00+00:00 ifs f24 failed: IFS 2026111300 +24h not found (503 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261113/00z/ifs/0p25/scda/20261113000000-24h-scda-fc.index)
+2026-11-14 00Z: 12 launches, 80s
