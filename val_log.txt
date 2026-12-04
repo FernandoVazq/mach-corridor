@@ -1,0 +1,5 @@
+2026-11-03 12Z: 12 launches, 57s
+2026-11-08 12Z: 12 launches, 61s
+2026-11-13 12:00:00+00:00 ifs ana failed: IFS 2026111312 +0h not found (404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261113/12z/ifs/0p25/scda/20261113120000-0h-scda-fc.index)
+2026-11-13 12:00:00+00:00 ifs f06 failed: IFS 2026111306 +6h not found (404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261113/06z/ifs/0p25/scda/20261113060000-6h-scda-fc.index)
+2026-11-13 12Z: 12 launches, 67s
