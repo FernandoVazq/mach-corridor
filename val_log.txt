@@ -1,0 +1,8 @@
+2026-11-04 12:00:00+00:00 ifs f24 failed: IFS 2026110312 +24h not found (404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261103/12z/ifs/0p25/scda/20261103120000-24h-scda-fc.index)
+2026-11-04 12Z: 12 launches, 103s
+2026-11-09 12:00:00+00:00 ifs f06 failed: 503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261109/06z/ifs/0p25/oper/20261109060000-6h-oper-fc.grib2
+2026-11-09 12:00:00+00:00 ifs f24 failed: IFS 2026110812 +24h not found (503 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261108/12z/ifs/0p25/scda/20261108120000-24h-scda-fc.index)
+2026-11-09 12Z: 12 launches, 149s
+2026-11-14 12:00:00+00:00 ifs ana failed: IFS 2026111412 +0h not found (404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261114/12z/ifs/0p25/scda/20261114120000-0h-scda-fc.index)
+2026-11-14 12:00:00+00:00 ifs f24 failed: IFS 2026111312 +24h not found (503 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261113/12z/ifs/0p25/scda/20261113120000-24h-scda-fc.index)
+2026-11-14 12Z: 12 launches, 99s
