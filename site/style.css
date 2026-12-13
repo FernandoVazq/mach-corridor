@@ -636,3 +636,8 @@ section.txt .vis .sm2 { color: var(--ink-3); font-size: 14px; margin: 0 0 8px; }
 .sec.seeing p { font-size: 13px; line-height: 1.55; color: var(--ink-2); margin: 0 0 10px; max-width: 62ch; }
 .sec.seeing p:last-child { margin-bottom: 0; }
 .sec.seeing a { color: var(--ink); }
+
+/* News strip at the top of the map drawer (Dec 2026 law) */
+.sec.news { background: var(--good-soft, rgba(27,175,122,.10)); border-left: 3px solid var(--good, #1baf7a); }
+.sec.news p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); max-width: 62ch; }
+.sec.news a { color: var(--ink); font-weight: 600; }

@@ -10,7 +10,10 @@ Usage: python tools/learn_pages.py
 import html, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import learn_en, learn_es  # noqa: E402
+import learn_en, learn_es, learn_law  # noqa: E402
+if not any(a['slug'] == learn_law.EN['slug'] for a in learn_en.ARTICLES):
+    learn_en.ARTICLES.insert(0, learn_law.EN)
+    learn_es.ARTICLES.insert(0, learn_law.ES)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 UPDATED = "2026-11-04"
@@ -377,8 +380,59 @@ def fig_carpet(lang):
     return "".join(s), cap
 
 
+def fig_law_track(lang):
+    en = lang == "en"
+    # (year, month), label, above?, row (0 near the line, 1 further), anchor
+    ev = [((2025, 5), "Bills introduced (Budd, Nehls)" if en else "Se presentan los proyectos (Budd, Nehls)", True, 0, "start"),
+          ((2025, 6), "Executive order 14304" if en else "Orden ejecutiva 14304", False, 0, "start"),
+          ((2026, 3), "House passes H.R. 3410" if en else "La Cámara aprueba el H.R. 3410", True, 1, "middle"),
+          ((2026, 7), "FAA proposes 0.11 psf; Senate committee approves" if en else "La FAA propone 0.11 psf; aprueba el comité del Senado", False, 0, "middle"),
+          ((2026, 12), "Senate passes S. 1759, 10 Dec" if en else "El Senado aprueba el S. 1759, 10 dic", True, 0, "end"),
+          ((2027, 1), "Congress ends: one text, then signature" if en else "Termina el Congreso: un texto y la firma", False, 1, "end")]
+    W, H, l, r, y0 = 720, 230, 30, 30, 112
+    X = lambda ym: l + ((ym[0] - 2025) * 12 + ym[1] - 5) / 20 * (W - l - r)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{e("Timeline of the 2025-2027 supersonic legislation" if en else "Línea de tiempo de la legislación supersónica 2025-2027")}">',
+         f'<line x1="{l - 10}" x2="{W - r + 10}" y1="{y0}" y2="{y0}" stroke="var(--ink-2)" stroke-width="2"/>',
+         f'<rect x="{X((2026, 12)):.1f}" y="{y0 - 6}" width="{X((2027, 1)) - X((2026, 12)):.1f}" height="12" fill="var(--warn)" opacity=".55"/>']
+    mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] if en else ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    for ym, lab, up, row, anchor in ev:
+        x = X(ym)
+        hot = ym == (2026, 12)
+        y = y0 - 26 - row * 42 if up else y0 + 34 + row * 42
+        s.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y0}" y2="{y + 5 if up else y - 14}" stroke="var(--ink-3)"/>')
+        s.append(f'<circle cx="{x:.1f}" cy="{y0}" r="{6.5 if hot else 5}" fill="{"var(--good)" if hot else "var(--ink)"}"/>')
+        s.append(T_(x, y - 14 if up else y, f"{mons[ym[1] - 1]} {ym[0]}", 13, anchor, 700, "var(--good)" if hot else "var(--ink)"))
+        s.append(T_(x, y + 1 if up else y + 15, lab, 12.5, anchor, 600 if hot else 400, "var(--ink)" if hot else "var(--ink-2)"))
+    s.append("</svg>")
+    cap = ("<b>Eighteen months from an executive order to a Senate vote.</b> The last step is the tightest: the House and Senate must agree on one text before the 119th Congress ends in early January 2027, or the bill starts over."
+           if en else "<b>Dieciocho meses de una orden ejecutiva a un voto del Senado.</b> El último paso es el más apretado: la Cámara y el Senado deben acordar un solo texto antes de que termine el 119.º Congreso, a principios de enero de 2027, o el proyecto empieza de nuevo.")
+    return "".join(s), cap
+
+
+def fig_two_rules(lang):
+    en = lang == "en"
+    cols = (["", "House, H.R. 3410", "Senate, S. 1759", "FAA proposal"] if en else ["", "Cámara, H.R. 3410", "Senado, S. 1759", "Propuesta de la FAA"])
+    rows = ([("Passed or published", "24 Mar 2026, voice vote", "10 Dec 2026, unanimous consent", "2 Jul 2026; comments closed 17 Aug"),
+             ("Condition over land", "No sonic boom reaches the ground in the US", "A noise-based certification standard, written with NASA", "Boom at the surface ≤ 0.11 psf, main and secondary"),
+             ("FAA deadline", "1 year; airport-noise rule by 1 Apr 2027", "2 years", "Final rule pending"),
+             ("Airport noise", "No louder than today's subsonic airliners", "No louder than today's subsonic airliners", "Left to a later rule"),
+             ("How it is shown", "Not specified", "Not specified", "Operator's FAA-approved method; first flights expected to use Mach cutoff")]
+            if en else
+            [("Aprobado o publicado", "24 mar 2026, voto oral", "10 dic 2026, consentimiento unánime", "2 jul 2026; comentarios hasta el 17 ago"),
+             ("Condición sobre tierra", "Ningún estampido llega al suelo en EE. UU.", "Un estándar de certificación por ruido, hecho con la NASA", "Estampido en la superficie ≤ 0.11 psf, principal y secundario"),
+             ("Plazo para la FAA", "1 año; regla de ruido de aeropuerto antes del 1 abr 2027", "2 años", "Regla final pendiente"),
+             ("Ruido en aeropuertos", "No mayor que el de los aviones subsónicos de hoy", "No mayor que el de los aviones subsónicos de hoy", "Queda para una regla posterior"),
+             ("Cómo se demuestra", "No lo dice", "No lo dice", "Método del operador aprobado por la FAA; se espera que los primeros vuelos usen Mach cutoff")])
+    h = "".join(f'<th scope="col">{e(c)}</th>' for c in cols)
+    b = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    cap = ("<b>Three texts, side by side.</b> The House text is Mach cutoff written into law; the Senate text and the FAA proposal set a noise limit and leave the method to the operator. Sources: the bill texts on GovInfo and the Federal Register notice."
+           if en else "<b>Tres textos, uno al lado del otro.</b> El de la Cámara es el Mach cutoff escrito en ley; el del Senado y la propuesta de la FAA ponen un límite de ruido y dejan el método al operador. Fuentes: los textos en GovInfo y el aviso del Federal Register.")
+    return f'<div class="tblwrap" tabindex="0" role="region" aria-label="{e(cols[1])}"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>', cap
+
+
 FIGS = {"cutoff_side": fig_cutoff_side, "what_moves": fig_what_moves, "pipeline": fig_pipeline, "hero": fig_hero, "val_ages": fig_val_ages,
-        "val_regions": fig_val_regions, "timeline": fig_timeline, "psf_compare": fig_psf_compare, "nwave": fig_nwave, "carpet": fig_carpet}
+        "val_regions": fig_val_regions, "timeline": fig_timeline, "psf_compare": fig_psf_compare, "nwave": fig_nwave, "carpet": fig_carpet,
+        "law_track": fig_law_track, "two_rules": fig_two_rules}
 
 
 def table_hindcast(lang):
@@ -421,7 +475,8 @@ def article_page(lang, a, others, alt_path):
     rel = "".join(f'<li><a href="{T["base"]}{o["slug"]}/">{e(o["title"])}</a></li>' for o in others)
     ad = (f'<section class="adslot" id="adSlot" hidden aria-label="{e(T["ad"])}"><div class="adhead"><span>{e(T["ad"])}</span>'
           f'<a href="/privacy.html#ads">{e(T["ad_about"])}</a></div><div class="adbody"></div></section>')
-    by = (f'{T["by"]} <a href="{T["author"]}">Fernando J. Vázquez</a> · {T["updated"]} <time datetime="{UPDATED}">{T["date"]}</time> · {a["read"]} {T["min"]}')
+    upd = a.get("updated", UPDATED)
+    by = (f'{T["by"]} <a href="{T["author"]}">Fernando J. Vázquez</a> · {T["updated"]} <time datetime="{upd}">{a.get("date", T["date"])}</time> · {a["read"]} {T["min"]}')
     main = (f'<main class="art"><article><h1>{e(a["title"])}</h1><p class="lead">{e(a["lead"])}</p><p class="byline">{by}</p>'
             + "".join(body) + f'</article>{ad}<section class="src"><h2>{T["sources"]}</h2><ol>{src}</ol></section>'
             f'<section class="rel"><h2>{T["more"]}</h2><ul>{rel}</ul></section></main>')

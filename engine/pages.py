@@ -10,7 +10,7 @@ Numbers here are a quick screen (no wind on ground speed, one level, typical mar
 import argparse, datetime as dt, html, json, math, os, re
 import numpy as np
 
-TEXT_UPDATED = "2026-11-04"   # last change to the written pages (articles, author, about, privacy); see tools/learn_pages.py
+TEXT_UPDATED = "2026-12-13"   # last change to the written pages (articles, author, about, privacy); see tools/learn_pages.py
 MARGIN = 0.05            # typical Auto margin at FL550 (the live map uses the per-point ensemble margin)
 M_MIN = 1.05             # below this a corridor is not worth flying (map's default threshold)
 M_SUPER = 1.7            # Overture-class cruise over water
@@ -279,8 +279,8 @@ def main():
     # sitemap
     # written pages (tools/learn_pages.py): the date their text last changed; data pages: the build date
     articles = [("learn/", "weekly", "0.9"), ("es/aprende/", "weekly", "0.9"), ("author/", "monthly", "0.6"), ("es/autor/", "monthly", "0.6")] + \
-               [(f"learn/{s_}/", "monthly", "0.8") for s_ in ("mach-cutoff", "how-the-forecast-works", "weather-balloon-validation", "concorde-and-the-1973-ban", "x-59-and-the-thump")] + \
-               [(f"es/aprende/{s_}/", "monthly", "0.8") for s_ in ("que-es-el-mach-cutoff", "como-funciona-el-pronostico", "validacion-con-globos-sonda", "concorde-y-la-prohibicion-de-1973", "el-x-59-y-el-thump")]
+               [(f"learn/{s_}/", "monthly", "0.8") for s_ in ("the-2026-supersonic-law", "mach-cutoff", "how-the-forecast-works", "weather-balloon-validation", "concorde-and-the-1973-ban", "x-59-and-the-thump")] + \
+               [(f"es/aprende/{s_}/", "monthly", "0.8") for s_ in ("la-ley-supersonica-2026", "que-es-el-mach-cutoff", "como-funciona-el-pronostico", "validacion-con-globos-sonda", "concorde-y-la-prohibicion-de-1973", "el-x-59-y-el-thump")]
     urls = [("", "hourly", "1.0"), ("about/", "weekly", "0.9"), ("es/", "weekly", "0.9")] + articles + [("rockets.html", "hourly", "0.9"), ("sound.html", "hourly", "0.8"), ("fireballs.html", "daily", "0.8"), ("x59.html", "hourly", "0.7"), ("blast.html", "hourly", "0.8"), ("routes/", "daily", "0.8")] + \
            [(f"routes/{slug(x, y)}.html", "daily", "0.6") for x, y, _ in rows] + [("privacy.html", "yearly", "0.2")]
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
