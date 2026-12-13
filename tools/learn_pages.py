@@ -413,20 +413,20 @@ def fig_two_rules(lang):
     en = lang == "en"
     cols = (["", "House, H.R. 3410", "Senate, S. 1759", "FAA proposal"] if en else ["", "Cámara, H.R. 3410", "Senado, S. 1759", "Propuesta de la FAA"])
     rows = ([("Passed or published", "24 Mar 2026, voice vote", "10 Dec 2026, unanimous consent", "2 Jul 2026; comments closed 17 Aug"),
-             ("Condition over land", "No sonic boom reaches the ground in the US", "A noise-based certification standard, written with NASA", "Boom at the surface ≤ 0.11 psf, main and secondary"),
+             ("Condition over land", "No sonic boom reaches the ground in the US", "A noise-based certification standard, issued by the FAA in consultation with NASA", "Interim limit: boom at the surface ≤ 0.11 psf, main and secondary"),
              ("FAA deadline", "1 year; airport-noise rule by 1 Apr 2027", "2 years", "Final rule pending"),
              ("Airport noise", "No louder than today's subsonic airliners", "No louder than today's subsonic airliners", "Left to a later rule"),
              ("How it is shown", "Not specified", "Not specified", "Operator's FAA-approved method; first flights expected to use Mach cutoff")]
             if en else
             [("Aprobado o publicado", "24 mar 2026, voto oral", "10 dic 2026, consentimiento unánime", "2 jul 2026; comentarios hasta el 17 ago"),
-             ("Condición sobre tierra", "Ningún estampido llega al suelo en EE. UU.", "Un estándar de certificación por ruido, hecho con la NASA", "Estampido en la superficie ≤ 0.11 psf, principal y secundario"),
+             ("Condición sobre tierra", "Ningún estampido llega al suelo en EE. UU.", "Un estándar de certificación por ruido, de la FAA en consulta con la NASA", "Límite provisional: estampido en la superficie ≤ 0.11 psf, principal y secundario"),
              ("Plazo para la FAA", "1 año; regla de ruido de aeropuerto antes del 1 abr 2027", "2 años", "Regla final pendiente"),
              ("Ruido en aeropuertos", "No mayor que el de los aviones subsónicos de hoy", "No mayor que el de los aviones subsónicos de hoy", "Queda para una regla posterior"),
              ("Cómo se demuestra", "No lo dice", "No lo dice", "Método del operador aprobado por la FAA; se espera que los primeros vuelos usen Mach cutoff")])
     h = "".join(f'<th scope="col">{e(c)}</th>' for c in cols)
     b = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
-    cap = ("<b>Three texts, side by side.</b> The House text is Mach cutoff written into law; the Senate text and the FAA proposal set a noise limit and leave the method to the operator. Sources: the bill texts on GovInfo and the Federal Register notice."
-           if en else "<b>Tres textos, uno al lado del otro.</b> El de la Cámara es el Mach cutoff escrito en ley; el del Senado y la propuesta de la FAA ponen un límite de ruido y dejan el método al operador. Fuentes: los textos en GovInfo y el aviso del Federal Register.")
+    cap = ("<b>Three texts, side by side.</b> The House text is Mach cutoff written into law; the Senate text (as reported by its Commerce Committee) and the FAA proposal set a noise limit and leave the method to the operator. Sources: the bill texts on GovInfo and the Federal Register notice."
+           if en else "<b>Tres textos, uno al lado del otro.</b> El de la Cámara es el Mach cutoff escrito en ley; el del Senado (según lo informó su Comité de Comercio) y la propuesta de la FAA ponen un límite de ruido y dejan el método al operador. Fuentes: los textos en GovInfo y el aviso del Federal Register.")
     return f'<div class="tblwrap" tabindex="0" role="region" aria-label="{e(cols[1])}"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>', cap
 
 
